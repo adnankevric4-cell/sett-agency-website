@@ -1,0 +1,622 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { Image } from 'astro:assets';
+import { noWidow } from '../utils/noWidow';
+
+interface Props { lang?: 'bs' | 'en' }
+const { lang = 'bs' } = Astro.props;
+const tr = (bs: string, en: string) => (lang === 'en' ? en : bs);
+
+import portret from '../assets/personal/portret.jpg';
+import bcnPlaza from '../assets/personal/bcn-plaza.jpg';
+import tbsPredavanje from '../assets/personal/tbs-predavanje.jpg';
+import tbsDiploma from '../assets/personal/tbs-diploma.jpg';
+import r70Adnan from '../assets/personal/r70-adnan.jpg';
+import r70Prezentacija from '../assets/personal/r70-prezentacija.jpg';
+import r70Publika from '../assets/personal/r70-publika.jpg';
+import r70Panel from '../assets/personal/r70-panel.jpg';
+import stirlingCover from '../assets/work/stirling-education/media-1.png';
+import oldTownCover from '../assets/work/old-town-visoko/cover.jpg';
+
+const proof = ['BA Graphic Design', 'MSc Digital Marketing, Barcelona', tr("Klijenti u 5 zemalja", "Clients in 5 countries")];
+
+const pillars = [
+  { num: '01', title: tr("Strategija", "Strategy"), desc: tr("Podaci, analitika, publika i plan. Prvo znamo kome se obraćamo i šta mjerimo.", "Data, analytics, audience and a plan. First we know who we are talking to and what we measure."), proof: 'MSc Digital Marketing & Analytics, TBS Education Barcelona' },
+  { num: '02', title: tr("Dizajn", "Design"), desc: tr("Brend, web i vizuali koji izgledaju ozbiljno i vode ljude ka akciji.", "Brand, web and visuals that look serious and move people to act."), proof: tr("BA Graphic Design & Multimedia, 3 godine UI dizajna", "BA Graphic Design & Multimedia, 3 years of UI design") },
+  { num: '03', title: tr("Rast", "Growth"), desc: tr("Meta i Google oglasi, kampanje i mjerenje rezultata, da se zna šta donosi klijente.", "Meta and Google ads, campaigns and measurement, so you know what brings in clients."), proof: tr("Sett Agency, klijenti u 5 zemalja", "Sett Agency, clients in 5 countries") },
+];
+
+const archiveStats = [
+  { num: '7', label: tr("decenija, od 1954. do 2024.", "decades, from 1954 to 2024") },
+  { num: '650', label: tr("imena članova, prvi put na jednom mjestu", "member names, in one place for the first time") },
+  { num: '237', label: tr("Collegium Artisticum nagrada", "Collegium Artisticum awards") },
+  { num: '63', label: tr("priče i događaja u digitalnoj izložbi", "stories and events in the digital exhibition") },
+  { num: '130', label: tr("arhivskih materijala", "archival materials") },
+  { num: '28', label: tr("predsjednika i sekretara udruženja", "presidents and secretaries of the association") },
+];
+
+const press = [
+  { outlet: 'Federalna televizija', title: 'U Historijskom muzeju BiH predstavljena web platforma Retroperspective 70', url: 'https://federalna.ba/u-historijskom-muzeju-bih-predstavljena-web-platforma-retroperspective-70-adsfa' },
+  { outlet: 'Karike.ba', title: tr("Od ideje do trajnog kulturnog naslijeđa (intervju)", "Od ideje do trajnog kulturnog naslijeđa (interview)"), url: 'https://karike.ba/od-ideje-do-trajnog-kulturnog-naslijedja/' },
+  { outlet: 'Vijesti.ba', title: 'U Historijskom muzeju BiH predstavljena web platforma Retroperspective 70', url: 'https://www.vijesti.ba/clanak/716306/u-historijskom-muzeju-bih-predstavljena-web-platforma-retroperspective-70' },
+  { outlet: 'Visoko.ba', title: 'Visočanin Adnan Kevrić u saradnji sa ULUPUBiH čuva istoriju BiH', url: 'https://visoko.ba/visocanin-adnan-kevric-u-saradnji-sa-ulupubih-cuva-istoriju-bih/' },
+  { outlet: 'FBL.ba', title: 'Održana prezentacija web platforme i panel „Dizajn kao kulturni i razvojni okvir društva“', url: 'https://fbl.ba/odrzana-prezentacija-web-platforme-retrospective-70-i-panel-dizajn-kao-kulturni-i-razvojni-okvir-drustva-u-historijskom-muzeju-bih/' },
+  { outlet: 'Preporod.info', title: 'U Historijskom muzeju otvorena izložba Retroperspective 70', url: 'https://preporod.info/drustvo/kultura/u-historijskom-muzeju-otvorena-izlozba-retroperspective-70' },
+  { outlet: 'Urban Magazin', title: 'Održana prezentacija web platforme Retroperspective 70', url: 'https://www.urbanmagazin.ba/odrzana-prezentacija-web-platforme-retroperspective-70-i-panel-dizajn-kao-kulturni-i-razvojni-okvir-drustva/' },
+  { outlet: 'Federalna televizija', title: 'Najava prezentacije web platforme Retroperspective 70', url: 'https://federalna.ba/u-historijskom-muzeju-bih-prezentacija-web-platforme-retrospective-70-3odh4' },
+  { outlet: 'Historijski muzej BiH', title: 'Retroperspective 70, izložba', url: 'https://muzej.ba/retroperspective-70/' },
+  { outlet: 'ULUPUBiH', title: 'Prezentacija web platforme i panel diskusija', url: 'https://ulupubih.ba/2025/09/13/prezentacija-web-platforme-retroperspective-70-i-panel-diskusija-dizajn-kao-kulturni-i-razvojni-okvir-drustva/' },
+];
+
+const experience = [
+  {
+    years: tr("Od 2024", "Since 2024"),
+    role: tr("Suosnivač", "Co-founder"),
+    org: 'Sett Agency',
+    desc: tr("Kreativni pravac i odnosi s klijentima, za brendove u Velikoj Britaniji, Norveškoj, Turskoj, SAD i BiH.", "Creative direction and client relations for brands in the UK, Norway, Turkey, the US and Bosnia and Herzegovina."),
+  },
+  {
+    years: tr("3 godine", "3 years"),
+    role: tr("UI dizajner", "UI designer"),
+    org: tr("tech sektor", "tech sector"),
+    desc: tr("Interfejsi, web i vizuali za digitalne proizvode. Odatle dolazi način na koji gledam sajt: kao proizvod koji mora raditi.", "Interfaces, web and visuals for digital products. That is where my view of a website comes from: a product that has to work."),
+  },
+];
+
+const projects = [
+  { slug: 'stirling-education', title: 'Stirling Education', tag: tr("Brend + web", "Brand + web"), desc: tr("Identitet i web za obrazovnu grupu iz Velike Britanije.", "Identity and website for a UK education group."), img: stirlingCover },
+  { slug: 'old-town-visoko', title: 'Old Town Visoko', tag: tr("Brend + foto + video + web", "Brand + photo + video + web"), desc: tr("Restoran i bungalovi ispod tvrđave u Visokom, od loga do sajta.", "A restaurant and bungalows beneath the fortress in Visoko, from logo to website."), img: oldTownCover },
+];
+
+const logoModules = import.meta.glob<string>('../assets/brand/client-logos/*.svg', { query: '?raw', import: 'default', eager: true });
+const clientLogos = Object.values(logoModules);
+---
+
+<Layout
+  title="Adnan Kevrić · Marketing Designer"
+  description={tr("Adnan Kevrić, Marketing Designer. Strategija, brend, web i oglasi kao jedan sistem. MSc Digital Marketing & Analytics, TBS Barcelona. Suosnivač Sett agencije.", "Adnan Kevrić, Marketing Designer. Strategy, brand, web and ads as one system. MSc Digital Marketing & Analytics, TBS Barcelona. Co-founder of Sett Agency.")}
+  lang={lang}
+>
+  <main class="ak">
+
+    <!-- 1. Hero -->
+    <section class="ak-hero">
+      <div class="ak-hero-text">
+        <div class="ak-top" data-reveal>
+          <p class="ak-label">Marketing Designer</p>
+          <nav class="ak-lang" aria-label="Jezik / Language">
+            <a href="/adnan-kevric/" hreflang="bs" class={lang === 'bs' ? 'is-active' : ''} aria-current={lang === 'bs' ? 'page' : undefined} data-umami-event="ak-lang-bs">BS</a>
+            <a href="/adnan-kevric/en/" hreflang="en" class={lang === 'en' ? 'is-active' : ''} aria-current={lang === 'en' ? 'page' : undefined} data-umami-event="ak-lang-en">EN</a>
+          </nav>
+        </div>
+        <h1 class="ak-name">
+          <span class="ak-line"><span>Adnan</span></span>
+          <span class="ak-line"><span>Kevrić</span></span>
+        </h1>
+        <p class="ak-claim" data-reveal>{noWidow(tr("Strategija, brend, web i oglasi kao jedan sistem.", "Strategy, brand, web and ads as one system."))}</p>
+        <p class="ak-lead" data-reveal>{noWidow(tr("Grafički dizajner s masterom iz digitalnog marketinga i analitike u Barceloni. Od podataka i plana do brenda, sajta i kampanja koje dovode klijente.", "Graphic designer with a Master's in Digital Marketing and Analytics from Barcelona. From data and planning to the brand, website and campaigns that bring in clients."))}</p>
+        <ul class="ak-proof" data-reveal>
+          {proof.map(p => <li>{p}</li>)}
+        </ul>
+        <div class="ak-hero-links" data-reveal>
+          <a href="#kontakt" class="ak-btn ak-btn--dark" data-umami-event="ak-hero-kontakt">{tr("Kontakt", "Contact")}</a>
+          <a href="https://karike.ba/od-ideje-do-trajnog-kulturnog-naslijedja/" target="_blank" rel="noopener" class="ak-interview" data-umami-event="ak-hero-intervju"><span>{tr("Najnoviji intervju", "Latest interview")}</span>Karike.ba ↗</a>
+        </div>
+      </div>
+      <div class="ak-hero-img">
+        <Image src={portret} alt="Adnan Kevrić" widths={[600, 900, 1300]} sizes="(max-width: 768px) 100vw, 45vw" loading="eager" />
+      </div>
+    </section>
+
+    <!-- Tri stuba -->
+    <section class="ak-pillars">
+      <div class="ak-section-head" data-reveal>
+        <p class="ak-label">{tr("Jedan sistem", "One system")}</p>
+        <h2 class="ak-h2 ak-h2--light">{noWidow(tr("Ne dizajniram za marketing. Dizajniram marketing.", "I don't design for marketing. I design marketing."))}</h2>
+      </div>
+      <div class="ak-pillar-rows">
+        {pillars.map(p => (
+          <div class="ak-pillar" data-reveal>
+            <p class="ak-pillar-num">{p.num}</p>
+            <h3 class="ak-pillar-title">{p.title}</h3>
+            <div>
+              <p class="ak-pillar-desc">{noWidow(p.desc)}</p>
+              <p class="ak-pillar-proof">{p.proof}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- 4. Obrazovanje -->
+    <section class="ak-edu">
+      <div class="ak-section-head" data-reveal>
+        <p class="ak-label">{tr("Obrazovanje", "Education")}</p>
+        <h2 class="ak-h2">{noWidow(tr("Master u Barceloni.", "A Master's in Barcelona."))}</h2>
+      </div>
+
+      <div class="ak-edu-main">
+        <div class="ak-edu-card" data-reveal>
+          <p class="ak-edu-years">2025 / 2026</p>
+          <h3 class="ak-edu-title">MSc Digital Marketing &amp; Analytics</h3>
+          <p class="ak-edu-school">TBS Education, Barcelona</p>
+          <ul class="ak-edu-points">
+            <li><span>{tr("Triple Crown akreditacija: AACSB, EQUIS, AMBA", "Triple Crown accreditation: AACSB, EQUIS, AMBA")}</span></li>
+            <li><span>{tr("Master rad:", "Master's thesis:")} Managing Authenticity in Personal Brand Building. Trust Signals and Tensions Among Service Providers in Bosnia and Herzegovina</span></li>
+          </ul>
+        </div>
+        <div class="ak-edu-mosaic">
+          <div class="m m1" data-reveal><Image src={tbsDiploma} alt={tr("Sa kolegama na TBS Education", "With classmates at TBS Education")} widths={[800, 1300, 1800]} sizes="(max-width: 768px) 100vw, 55vw" /></div>
+          <div class="m m2" data-reveal><Image src={tbsPredavanje} alt={tr("Predavanje na TBS Education", "Lecture at TBS Education")} widths={[500, 900]} sizes="(max-width: 768px) 50vw, 28vw" /></div>
+          <div class="m m3" data-reveal><Image src={bcnPlaza} alt="Barceloneta" widths={[500, 900]} sizes="(max-width: 768px) 50vw, 28vw" /></div>
+        </div>
+      </div>
+
+      <div class="ak-row" data-reveal>
+        <p class="ak-row-years">2021 / 2025</p>
+        <div>
+          <h3 class="ak-row-title">BA Graphic Design &amp; Multimedia</h3>
+          <p class="ak-row-org">{tr("Internacionalni Burch univerzitet, Sarajevo", "International Burch University, Sarajevo")}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Samostalna web izložba -->
+    <section class="ak-r70" id="izlozba">
+      <div class="ak-section-head" data-reveal>
+        <p class="ak-label">{tr("Samostalna web izložba", "Solo web exhibition")}</p>
+        <h2 class="ak-h2 ak-h2--light">Retroperspective 70</h2>
+      </div>
+
+      <div class="ak-r70-intro">
+        <p class="ak-r70-lead" data-reveal>{noWidow(tr("Prvi digitalni arhiv primijenjene umjetnosti i dizajna u Bosni i Hercegovini. Ono što je počelo kao fakultetski zadatak pretvorio sam u trajni javni resurs, u saradnji sa ULUPUBiH.", "The first digital archive of applied arts and design in Bosnia and Herzegovina. What began as a university assignment I turned into a lasting public resource, in collaboration with ULUPUBiH."))}</p>
+        <div class="ak-r70-meta" data-reveal>
+          <p><span>{tr("Uloga", "Role")}</span>{tr("Idejni pokretač, dizajn i izrada", "Initiator, design and development")}</p>
+          <p><span>{tr("Predstavljeno", "Presented")}</span>{tr("Historijski muzej BiH, septembar 2025.", "Historical Museum of BiH, September 2025.")}</p>
+          <p><span>{tr("Nagrada", "Award")}</span>Youth Activism Award 2026, finalist, Creative Catalyst</p>
+          <div class="ak-r70-btns">
+            <a href="https://retroperspective.ulupubih.ba/" target="_blank" rel="noopener" class="ak-btn ak-btn--light" data-umami-event="ak-r70-platforma">{tr("Otvori platformu", "Open the platform")}</a>
+            <a href="https://youtu.be/gsr5VuCMioM" target="_blank" rel="noopener" class="ak-btn ak-btn--ghost" data-umami-event="ak-r70-video">{tr("Pogledaj video", "Watch the video")}</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ak-r70-gallery">
+        <div class="g g1" data-reveal><Image src={r70Prezentacija} alt={tr("Adnan predstavlja platformu u Historijskom muzeju BiH", "Adnan presenting the platform at the Historical Museum of BiH")} widths={[500, 900]} sizes="(max-width: 768px) 100vw, 33vw" /></div>
+        <div class="g g2" data-reveal><Image src={r70Publika} alt={tr("Publika na promociji Retroperspective 70", "Audience at the Retroperspective 70 launch")} widths={[700, 1200]} sizes="(max-width: 768px) 100vw, 66vw" /></div>
+        <div class="g g3" data-reveal><Image src={r70Adnan} alt={tr("Adnan Kevrić na promociji", "Adnan Kevrić at the launch")} widths={[500, 900]} sizes="(max-width: 768px) 100vw, 33vw" /></div>
+        <div class="g g4" data-reveal><Image src={r70Panel} alt={tr("Panel Dizajn kao kulturni i razvojni okvir društva", "Panel: Design as a cultural and developmental framework for society")} widths={[500, 900]} sizes="(max-width: 768px) 100vw, 33vw" /></div>
+      </div>
+
+      <div class="ak-r70-stats">
+        {archiveStats.map(s => (
+          <div class="ak-r70-stat" data-reveal>
+            <p class="ak-r70-num">{s.num}</p>
+            <p class="ak-r70-label">{s.label}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="ak-press">
+        <p class="ak-label" data-reveal>{tr("Pisali su", "Press")}</p>
+        <div class="ak-press-marquee" aria-hidden="true">
+          <div class="ak-press-track">
+            {[...press, ...press].map(p => <span>{p.outlet}</span>)}
+          </div>
+        </div>
+        <ul class="ak-press-list">
+          {press.map(p => (
+            <li data-reveal>
+              <a href={p.url} target="_blank" rel="noopener" data-umami-event="ak-press" data-umami-event-outlet={p.outlet}>
+                <span class="ak-press-outlet">{p.outlet}</span>
+                <span class="ak-press-title">{p.title}</span>
+                <span class="ak-press-arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6. Iskustvo -->
+    <section class="ak-exp">
+      <div class="ak-section-head" data-reveal>
+        <p class="ak-label">{tr("Iskustvo", "Experience")}</p>
+        <h2 class="ak-h2">{noWidow(tr("Iz tech sektora u agenciju.", "From the tech sector to an agency."))}</h2>
+      </div>
+      <div class="ak-exp-rows">
+        {experience.map(e => (
+          <div class="ak-row" data-reveal>
+            <p class="ak-row-years">{e.years}</p>
+            <div>
+              <h3 class="ak-row-title">{e.role}, {e.org}</h3>
+              <p class="ak-row-desc">{noWidow(e.desc)}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- 7. Projekti -->
+    <section class="ak-projects">
+      <div class="ak-section-head" data-reveal>
+        <p class="ak-label">{tr("Projekti · Sett Agency", "Projects · Sett Agency")}</p>
+        <h2 class="ak-h2">{noWidow(tr("Odabrani radovi.", "Selected work."))}</h2>
+      </div>
+      <div class="ak-proj-grid">
+        {projects.map(p => (
+          <a href={`/work/${p.slug}/`} class="ak-proj" data-reveal>
+            <div class="ak-proj-img"><Image src={p.img} alt={p.title} widths={[600, 1000, 1400]} sizes="(max-width: 768px) 100vw, 50vw" /></div>
+            <p class="ak-proj-tag">{p.tag}</p>
+            <h3 class="ak-proj-title">{p.title}</h3>
+            <p class="ak-proj-desc">{noWidow(p.desc)}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- 8. Klijenti -->
+    <section class="ak-clients">
+      <p class="ak-label ak-pad" data-reveal>{tr("Klijenti", "Clients")}</p>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          {clientLogos.map(svg => <span class="marquee-logo" set:html={svg} />)}
+          {clientLogos.map(svg => <span class="marquee-logo" set:html={svg} />)}
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Kontakt -->
+    <section class="ak-contact" id="kontakt">
+      <p class="ak-label" data-reveal>{tr("Kontakt", "Contact")}</p>
+      <h2 class="ak-contact-h" data-reveal>
+        <span>{noWidow(tr("Marketing koji izgleda dobro.", "Marketing that looks good."))}</span>
+        <span class="ak-contact-muted">{noWidow(tr("Dizajn koji radi.", "Design that works."))}</span>
+      </h2>
+      <p class="ak-contact-sub" data-reveal>{noWidow(tr("Imate projekat ili ideju za saradnju? Pišite mi.", "Have a project or an idea for working together? Write to me."))}</p>
+      <div class="ak-contact-links" data-reveal>
+        <a href="mailto:adnan.kevric@settagency.com" data-umami-event="ak-email"><span>Email</span>adnan.kevric@settagency.com</a>
+        <a href="https://wa.me/38763031859" target="_blank" rel="noopener" data-umami-event="ak-whatsapp"><span>WhatsApp</span>+387 63 031 859</a>
+        <a href="https://www.linkedin.com/in/adnan-kevric/" target="_blank" rel="noopener" data-umami-event="ak-linkedin"><span>LinkedIn</span>adnan-kevric ↗</a>
+        <a href="/" data-umami-event="ak-sett"><span>{tr("Agencija", "Agency")}</span>Sett Agency ↗</a>
+      </div>
+    </section>
+
+  </main>
+</Layout>
+
+<style>
+  :root {
+    --px: clamp(24px, 6vw, 80px);
+    --py: clamp(72px, 9vw, 128px);
+  }
+
+  .ak { background: #F7F6F2; }
+
+  .ak-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .ak-lang { display: inline-flex; border: 0.5px solid #CFCECA; border-radius: 999px; padding: 3px; }
+  .ak-lang a { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; color: #888888; text-decoration: none; padding: 6px 12px; border-radius: 999px; transition: color .2s, background .2s; }
+  .ak-lang a:hover { color: #111111; }
+  .ak-lang a.is-active { background: #111111; color: #F7F6F2; }
+  .ak-label {
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #888888;
+  }
+
+  .ak-h2 {
+    font-size: clamp(2.6rem, 6vw, 6.5rem);
+    font-weight: 300;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: #111111;
+    margin-top: 16px;
+  }
+  .ak-h2--light { color: #F7F6F2; font-weight: 500; }
+
+  .ak-section-head { margin-bottom: clamp(40px, 5vw, 72px); }
+
+  .ak-body {
+    font-size: clamp(15px, 1.4vw, 17px);
+    font-weight: 300;
+    line-height: 1.75;
+    color: #555555;
+    max-width: 56ch;
+  }
+
+  .ak-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 14px 24px;
+    font-size: 14px;
+    font-weight: 500;
+    border: 0.5px solid #111111;
+    color: #111111;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .ak-btn:hover { background: #111111; color: #F7F6F2; }
+  .ak-btn--dark { background: #111111; color: #F7F6F2; }
+  .ak-btn--dark:hover { background: #404040; }
+  .ak-btn--light { background: #F7F6F2; color: #111111; border-color: #F7F6F2; }
+  .ak-btn--light:hover { background: transparent; color: #F7F6F2; }
+  .ak-btn--ghost { color: #F7F6F2; border-color: #555555; }
+  .ak-btn--ghost:hover { background: #F7F6F2; color: #111111; }
+
+  /* Hero */
+  .ak-hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: clamp(32px, 5vw, 80px);
+    align-items: end;
+    padding: calc(var(--header-h, 64px) + clamp(48px, 8vh, 96px)) var(--px) clamp(48px, 6vw, 80px);
+    border-bottom: 0.5px solid #E5E4E0;
+  }
+  .ak-name {
+    font-size: clamp(4rem, 11vw, 12.5rem);
+    font-weight: 500;
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+    color: #111111;
+    margin: 24px 0 28px;
+  }
+  .ak-line { display: block; overflow: hidden; padding-bottom: 0.04em; }
+  .ak-line > span { display: inline-block; }
+  .ak-lead {
+    font-size: clamp(18px, 1.8vw, 22px);
+    font-weight: 300;
+    line-height: 1.6;
+    color: #333333;
+    max-width: 40ch;
+  }
+  .ak-claim {
+    font-size: clamp(1.5rem, 2.6vw, 2.6rem);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    color: #111111;
+    max-width: 22ch;
+    margin-bottom: 20px;
+  }
+  .ak-proof { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 0; margin-top: 28px; padding: 0; }
+  .ak-proof li { font-size: 13px; font-weight: 500; letter-spacing: 0.02em; color: #333333; }
+  .ak-proof li + li::before { content: '·'; margin: 0 12px; color: #BBBBBB; }
+  .ak-hero-links { display: flex; gap: 16px 32px; margin-top: 32px; flex-wrap: wrap; align-items: center; }
+  .ak-interview { display: inline-flex; flex-direction: column; gap: 2px; font-size: 15px; font-weight: 500; color: #111111; text-decoration: none; border-bottom: 0.5px solid #111111; padding-bottom: 4px; }
+  .ak-interview span { font-size: 11px; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; color: #888888; }
+  .ak-interview:hover { color: #404040; }
+
+  /* Pillars */
+  .ak-pillars { background: #111111; padding: var(--py) var(--px); }
+  .ak-pillar-rows { border-top: 0.5px solid #333333; }
+  .ak-pillar {
+    display: grid;
+    grid-template-columns: clamp(60px, 8vw, 120px) 1fr 1.2fr;
+    gap: clamp(16px, 3vw, 48px);
+    align-items: start;
+    padding: clamp(28px, 3.5vw, 48px) 0;
+    border-bottom: 0.5px solid #333333;
+  }
+  .ak-pillar-num { font-size: 13px; color: #888888; padding-top: 10px; }
+  .ak-pillar-title { font-size: clamp(1.8rem, 3.4vw, 3.4rem); font-weight: 500; letter-spacing: -0.02em; line-height: 1; color: #F7F6F2; }
+  .ak-pillar-desc { font-size: clamp(15px, 1.4vw, 18px); font-weight: 300; line-height: 1.65; color: #F7F6F2; max-width: 46ch; }
+  .ak-pillar-proof { margin-top: 12px; font-size: 13px; color: #888888; }
+  .ak-hero-img { aspect-ratio: 1467 / 2200; overflow: hidden; align-self: center; width: 100%; max-width: 560px; justify-self: end; }
+  .ak-hero-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* Story */
+
+  /* Education */
+  .ak-edu { padding: var(--py) var(--px); border-top: 0.5px solid #E5E4E0; }
+  .ak-edu-main {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(24px, 4vw, 64px);
+    margin-bottom: clamp(40px, 5vw, 72px);
+  }
+  .ak-edu-card {
+    background: #111111;
+    color: #F7F6F2;
+    padding: clamp(32px, 4vw, 56px);
+    display: flex;
+    flex-direction: column;
+  }
+  .ak-edu-years { font-size: 13px; color: #888888; letter-spacing: 0.04em; }
+  .ak-edu-title { color: #F7F6F2; font-size: clamp(1.9rem, 3.4vw, 3.4rem); font-weight: 500; line-height: 1.08; letter-spacing: -0.02em; margin: 20px 0 12px; }
+  .ak-edu-school { font-size: 17px; font-weight: 300; color: #BBBBBB; }
+  .ak-edu-points { list-style: none; margin-top: auto; padding-top: 48px; display: flex; flex-direction: column; }
+  .ak-edu-points li { margin: 0; padding: 16px 0; border-top: 0.5px solid #333333; font-size: 15px; font-weight: 300; line-height: 1.55; color: #F7F6F2; }
+  .ak-edu-mosaic {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1.35fr 1fr;
+    gap: 10px;
+    height: clamp(520px, 50vw, 760px);
+  }
+  .ak-edu-mosaic .m { overflow: hidden; min-height: 0; }
+  .ak-edu-mosaic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .m1 { grid-column: 1 / 3; grid-row: 1; }
+  .m2 { grid-column: 1; grid-row: 2; }
+  .m3 { grid-column: 2; grid-row: 2; }
+
+  .ak-row {
+    display: grid;
+    grid-template-columns: clamp(140px, 18vw, 240px) 1fr;
+    gap: clamp(16px, 3vw, 48px);
+    padding: clamp(28px, 3.5vw, 44px) 0;
+    border-top: 0.5px solid #E5E4E0;
+  }
+  .ak-row:last-child { border-bottom: 0.5px solid #E5E4E0; }
+  .ak-row-years { font-size: 14px; color: #888888; padding-top: 8px; }
+  .ak-row-title { font-size: clamp(1.4rem, 2.4vw, 2.4rem); font-weight: 500; letter-spacing: -0.015em; color: #111111; line-height: 1.15; }
+  .ak-row-org { margin-top: 8px; font-size: 16px; font-weight: 300; color: #555555; }
+  .ak-row-desc { margin-top: 12px; font-size: clamp(15px, 1.4vw, 17px); font-weight: 300; line-height: 1.7; color: #555555; max-width: 60ch; }
+
+  /* Retroperspective */
+  .ak-r70 { background: #111111; color: #F7F6F2; padding: var(--py) var(--px); }
+  .ak-r70-intro {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: clamp(32px, 6vw, 112px);
+    margin-bottom: clamp(48px, 6vw, 88px);
+  }
+  .ak-r70-lead { font-size: clamp(1.4rem, 2.4vw, 2.4rem); font-weight: 300; line-height: 1.35; color: #F7F6F2; }
+  .ak-r70-meta p { display: flex; flex-direction: column; gap: 4px; padding: 14px 0; border-top: 0.5px solid #333333; font-size: 15px; font-weight: 300; color: #F7F6F2; }
+  .ak-r70-meta p span { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #888888; }
+  .ak-r70-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+
+  .ak-r70-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, clamp(200px, 22vw, 380px));
+    gap: 8px;
+    margin-bottom: clamp(48px, 6vw, 88px);
+  }
+  .ak-r70-gallery .g { overflow: hidden; min-height: 0; }
+  .ak-r70-gallery img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .g1 { grid-column: 1; grid-row: 1 / 3; }
+  .g2 { grid-column: 2 / 4; grid-row: 1; }
+  .g3 { grid-column: 2; grid-row: 2; }
+  .g4 { grid-column: 3; grid-row: 2; }
+
+  .ak-r70-stats {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    border-top: 0.5px solid #333333;
+    border-bottom: 0.5px solid #333333;
+    margin-bottom: clamp(64px, 8vw, 120px);
+  }
+  .ak-r70-stat { padding: clamp(24px, 3vw, 40px) clamp(12px, 1.5vw, 24px) clamp(24px, 3vw, 40px) 0; }
+  .ak-r70-num { color: #F7F6F2; font-size: clamp(2.4rem, 4.4vw, 4.4rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1; }
+  .ak-r70-label { margin-top: 10px; font-size: 13px; font-weight: 300; line-height: 1.5; color: #888888; }
+
+  .ak-press-marquee { overflow: hidden; margin: 24px calc(var(--px) * -1) 40px; border-top: 0.5px solid #333333; border-bottom: 0.5px solid #333333; padding: clamp(18px, 2.4vw, 32px) 0; }
+  .ak-press-track { display: flex; gap: clamp(40px, 6vw, 96px); width: max-content; animation: marquee 40s linear infinite; }
+  .ak-press-track span { font-size: clamp(1.4rem, 2.6vw, 2.6rem); font-weight: 600; letter-spacing: -0.01em; text-transform: uppercase; color: #F7F6F2; white-space: nowrap; }
+  .ak-press-list { list-style: none; }
+  .ak-press-list a {
+    display: grid;
+    grid-template-columns: clamp(140px, 18vw, 240px) 1fr auto;
+    gap: clamp(16px, 3vw, 48px);
+    align-items: baseline;
+    padding: 20px 0;
+    border-bottom: 0.5px solid #333333;
+    color: #F7F6F2;
+    text-decoration: none;
+    transition: padding 0.25s ease, color 0.25s ease;
+  }
+  .ak-press-list a:hover { padding-left: 12px; }
+  .ak-press-list a:hover .ak-press-arrow { transform: translate(3px, -3px); }
+  .ak-press-outlet { font-size: 13px; color: #888888; }
+  .ak-press-title { font-size: clamp(15px, 1.5vw, 19px); font-weight: 400; line-height: 1.45; }
+  .ak-press-arrow { transition: transform 0.25s ease; }
+
+  /* Experience */
+  .ak-exp { padding: var(--py) var(--px); }
+
+  /* Projects */
+  .ak-projects { padding: 0 var(--px) var(--py); }
+  .ak-proj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 3vw, 48px); }
+  .ak-proj { text-decoration: none; color: #111111; display: block; }
+  .ak-proj-img { aspect-ratio: 4 / 3; overflow: hidden; margin-bottom: 20px; }
+  .ak-proj-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; }
+  .ak-proj:hover .ak-proj-img img { transform: scale(1.03); }
+  .ak-proj-tag { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: #888888; }
+  .ak-proj-title { font-size: clamp(1.5rem, 2.6vw, 2.6rem); font-weight: 500; letter-spacing: -0.015em; margin: 8px 0; }
+  .ak-proj-desc { font-size: 16px; font-weight: 300; color: #555555; line-height: 1.6; }
+
+  /* Clients */
+  .ak-clients { padding-bottom: var(--py); }
+  .ak-pad { padding: 0 var(--px); margin-bottom: 24px; }
+  .marquee { border-top: 0.5px solid #E5E4E0; border-bottom: 0.5px solid #E5E4E0; padding: clamp(24px, 3vw, 40px) 0; overflow: hidden; }
+  .marquee-track { display: flex; align-items: center; gap: clamp(56px, 7vw, 112px); width: max-content; animation: marquee 48s linear infinite; }
+  .marquee-logo { display: flex; align-items: center; flex-shrink: 0; }
+  .marquee-logo :global(svg) { height: 32px; width: auto; display: block; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* Contact */
+  .ak-contact { padding: var(--py) var(--px); border-top: 0.5px solid #E5E4E0; }
+  .ak-contact-h { font-size: clamp(2.6rem, 6.4vw, 7.2rem); font-weight: 500; letter-spacing: -0.04em; line-height: 1.12; color: #111111; margin: 24px 0 clamp(28px, 3vw, 44px); }
+  .ak-contact-h span { display: block; }
+  .ak-contact-h span + span { margin-top: 0.06em; }
+  .ak-contact-muted { color: #9A9A96; }
+  .ak-contact-sub { font-size: clamp(18px, 1.6vw, 22px); font-weight: 300; color: #404040; margin-bottom: clamp(56px, 7vw, 96px); }
+  .ak-contact-links { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 0.5px solid #D5D4D0; }
+  .ak-contact-links a {
+    display: flex; flex-direction: column; gap: 10px;
+    padding: 28px 24px 28px 0;
+    font-size: clamp(16px, 1.4vw, 19px); font-weight: 400; color: #111111; text-decoration: none;
+    border-right: 0.5px solid #D5D4D0; margin-right: 24px;
+    transition: color .2s;
+  }
+  .ak-contact-links a:last-child { border-right: 0; margin-right: 0; }
+  .ak-contact-links a span { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #888888; font-weight: 400; }
+  .ak-contact-links a:hover { color: #666666; }
+  @media (max-width: 900px) {
+    .ak-contact-links { grid-template-columns: 1fr; }
+    .ak-contact-links a { border-right: 0; margin-right: 0; border-bottom: 0.5px solid #D5D4D0; padding: 22px 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track, .ak-press-track { animation: none; }
+  }
+
+  @media (max-width: 900px) {
+    .ak-hero { grid-template-columns: 1fr; min-height: auto; }
+    .ak-hero-img { max-width: none; justify-self: stretch; }
+    .ak-pillar { grid-template-columns: 1fr; gap: 10px; }
+    .ak-proof { flex-direction: column; gap: 6px; }
+    .ak-proof li + li::before { content: none; }
+    .ak-edu-main, .ak-r70-intro, .ak-proj-grid { grid-template-columns: 1fr; }
+    .ak-r70-stats { grid-template-columns: repeat(3, 1fr); }
+    .ak-r70-gallery { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 220px); }
+    .ak-edu-mosaic { height: 560px; grid-template-rows: 1.2fr 1fr; }
+    .g1 { grid-column: 1; grid-row: 1 / 3; }
+    .g2 { grid-column: 2; grid-row: 1; }
+    .g3 { grid-column: 2; grid-row: 2; }
+    .g4 { grid-column: 1 / 3; grid-row: 3; }
+    .ak-row, .ak-press-list a { grid-template-columns: 1fr; gap: 6px; }
+    .ak-press-arrow { display: none; }
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const lenis = (window as any).__lenis;
+  if (lenis) lenis.on('scroll', ScrollTrigger.update);
+
+  if (!reduced) {
+    gsap.from('.ak-line > span', { yPercent: 110, duration: 1.1, ease: 'power4.out', stagger: 0.12, delay: 0.1 });
+    gsap.from('.ak-hero-img', { clipPath: 'inset(100% 0 0 0)', duration: 1.3, ease: 'power4.inOut', delay: 0.2 });
+
+    document.querySelectorAll<HTMLElement>('[data-reveal]').forEach(el => {
+      gsap.from(el, {
+        opacity: 0,
+        y: 28,
+        duration: 0.8,
+        ease: 'power2.out',
+        scrollTrigger: { trigger: el, start: 'top 90%', toggleActions: 'play none none none' },
+      });
+    });
+
+    document.querySelectorAll<HTMLElement>('.ak-r70-num').forEach(el => {
+      const end = parseInt(el.textContent || '0', 10);
+      if (!end) return;
+      const o = { v: 0 };
+      gsap.to(o, {
+        v: end,
+        duration: 1.6,
+        ease: 'power2.out',
+        scrollTrigger: { trigger: el, start: 'top 90%' },
+        onUpdate: () => { el.textContent = String(Math.round(o.v)); },
+      });
+    });
+  }
+</script>
