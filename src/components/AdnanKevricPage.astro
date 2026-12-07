@@ -6,6 +6,7 @@ import { noWidow } from '../utils/noWidow';
 interface Props { lang?: 'bs' | 'en' }
 const { lang = 'bs' } = Astro.props;
 const tr = (bs: string, en: string) => (lang === 'en' ? en : bs);
+const WA_URL = 'https://wa.me/38763031859?text=' + encodeURIComponent(tr('Zdravo Adnane, vidio sam tvoju stranicu.', 'Hi Adnan, I saw your page.'));
 const TBS_URL = 'https://www.tbs-education.com/program/msc-ai-driven-digital-marketing-analytics/';
 
 import portret from '../assets/personal/portret.jpg';
@@ -49,6 +50,10 @@ const press = [
   { outlet: 'Historijski muzej BiH', title: 'Retroperspective 70, izložba', url: 'https://muzej.ba/retroperspective-70/' },
   { outlet: 'ULUPUBiH', title: 'Prezentacija web platforme i panel diskusija', url: 'https://ulupubih.ba/2025/09/13/prezentacija-web-platforme-retroperspective-70-i-panel-diskusija-dizajn-kao-kulturni-i-razvojni-okvir-drustva/' },
 ];
+
+const outlets = [...new Set(press.map(p => p.outlet))];
+const featuredOutlets = ['Federalna televizija', 'Karike.ba', 'FBL.ba', 'Visoko.ba'];
+const featuredPress = featuredOutlets.map(o => press.find(p => p.outlet === o)!);
 
 const experience = [
   {
@@ -101,7 +106,7 @@ const clientLogos = Object.values(logoModules);
           {proof.map(p => <li>{p}</li>)}
         </ul>
         <div class="ak-hero-links" data-reveal>
-          <a href="#kontakt" class="ak-btn ak-btn--dark" data-umami-event="ak-hero-kontakt">{tr("Kontakt", "Contact")}</a>
+          <a href={WA_URL} target="_blank" rel="noopener" class="ak-btn ak-btn--dark" data-umami-event="ak-hero-upit">{tr("Pošalji upit", "Send an inquiry")}</a>
           <a href="https://karike.ba/od-ideje-do-trajnog-kulturnog-naslijedja/" target="_blank" rel="noopener" class="ak-interview" data-umami-event="ak-hero-intervju"><span>{tr("Najnoviji intervju", "Latest interview")}</span>Karike.ba ↗</a>
         </div>
       </div>
@@ -207,11 +212,11 @@ const clientLogos = Object.values(logoModules);
         <p class="ak-label" data-reveal>{tr("Pisali su", "Press")}</p>
         <div class="ak-press-marquee" aria-hidden="true">
           <div class="ak-press-track">
-            {[...press, ...press].map(p => <span>{p.outlet}</span>)}
+            {[...outlets, ...outlets].map(o => <span>{o}</span>)}
           </div>
         </div>
         <ul class="ak-press-list">
-          {press.map(p => (
+          {featuredPress.map(p => (
             <li data-reveal>
               <a href={p.url} target="_blank" rel="noopener" data-umami-event="ak-press" data-umami-event-outlet={p.outlet}>
                 <span class="ak-press-outlet">{p.outlet}</span>
