@@ -6,11 +6,13 @@ import { noWidow } from '../utils/noWidow';
 interface Props { lang?: 'bs' | 'en' }
 const { lang = 'bs' } = Astro.props;
 const tr = (bs: string, en: string) => (lang === 'en' ? en : bs);
+const TBS_URL = 'https://www.tbs-education.com/program/msc-digital-marketing-analytics/';
 
 import portret from '../assets/personal/portret.jpg';
 import bcnPlaza from '../assets/personal/bcn-plaza.jpg';
 import tbsPredavanje from '../assets/personal/tbs-predavanje.jpg';
 import tbsDiploma from '../assets/personal/tbs-diploma.jpg';
+import tbsLogo from '../assets/personal/tbs-logo-white.png';
 import r70Adnan from '../assets/personal/r70-adnan.jpg';
 import r70Prezentacija from '../assets/personal/r70-prezentacija.jpg';
 import r70Publika from '../assets/personal/r70-publika.jpg';
@@ -112,7 +114,7 @@ const clientLogos = Object.values(logoModules);
     <section class="ak-pillars">
       <div class="ak-section-head" data-reveal>
         <p class="ak-label">{tr("Jedan sistem", "One system")}</p>
-        <h2 class="ak-h2 ak-h2--light">{noWidow(tr("Ne dizajniram za marketing. Dizajniram marketing.", "I don't design for marketing. I design marketing."))}</h2>
+        <h2 class="ak-h2 ak-h2--light ak-h2--split"><span>{tr("Ne dizajniram za marketing.", "I\u00a0don't design for marketing.")}</span> <span>{tr("Dizajniram marketing.", "I\u00a0design marketing.")}</span></h2>
       </div>
       <div class="ak-pillar-rows">
         {pillars.map(p => (
@@ -137,13 +139,17 @@ const clientLogos = Object.values(logoModules);
 
       <div class="ak-edu-main">
         <div class="ak-edu-card" data-reveal>
-          <p class="ak-edu-years">2025 / 2026</p>
+          <div class="ak-edu-top">
+            <a href={TBS_URL} target="_blank" rel="noopener" class="ak-edu-logo" aria-label="TBS Education" data-umami-event="ak-tbs-logo"><Image src={tbsLogo} alt="TBS Education" widths={[160, 240]} sizes="80px" /></a>
+            <p class="ak-edu-years">2025 / 2026</p>
+          </div>
           <h3 class="ak-edu-title">MSc Digital Marketing &amp; Analytics</h3>
           <p class="ak-edu-school">TBS Education, Barcelona</p>
           <ul class="ak-edu-points">
             <li><span>{tr("Triple Crown akreditacija: AACSB, EQUIS, AMBA", "Triple Crown accreditation: AACSB, EQUIS, AMBA")}</span></li>
             <li><span>{tr("Master rad:", "Master's thesis:")} Managing Authenticity in Personal Brand Building. Trust Signals and Tensions Among Service Providers in Bosnia and Herzegovina</span></li>
           </ul>
+          <a href={TBS_URL} target="_blank" rel="noopener" class="ak-edu-link" data-umami-event="ak-tbs-link">{tr("O programu na tbs-education.com", "About the program at tbs-education.com")} ↗</a>
         </div>
         <div class="ak-edu-mosaic">
           <div class="m m1" data-reveal><Image src={tbsDiploma} alt={tr("Sa kolegama na TBS Education", "With classmates at TBS Education")} widths={[800, 1300, 1800]} sizes="(max-width: 768px) 100vw, 55vw" /></div>
@@ -315,6 +321,8 @@ const clientLogos = Object.values(logoModules);
     margin-top: 16px;
   }
   .ak-h2--light { color: #F7F6F2; font-weight: 500; }
+  .ak-h2--split span { display: block; }
+  @media (max-width: 600px) { .ak-h2 { font-size: clamp(2rem, 9.5vw, 2.6rem); } }
 
   .ak-section-head { margin-bottom: clamp(40px, 5vw, 72px); }
 
@@ -425,6 +433,12 @@ const clientLogos = Object.values(logoModules);
     flex-direction: column;
   }
   .ak-edu-years { font-size: 13px; color: #888888; letter-spacing: 0.04em; }
+  .ak-edu-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 8px; }
+  .ak-edu-logo { display: block; width: clamp(64px, 6vw, 84px); opacity: .95; transition: opacity .2s; }
+  .ak-edu-logo:hover { opacity: .7; }
+  .ak-edu-logo img { width: 100%; height: auto; display: block; }
+  .ak-edu-link { display: inline-block; align-self: flex-start; margin-top: 28px; font-size: 14px; color: #F7F6F2; text-decoration: none; border-bottom: 0.5px solid #666666; padding-bottom: 4px; transition: border-color .2s; }
+  .ak-edu-link:hover { border-color: #F7F6F2; }
   .ak-edu-title { color: #F7F6F2; font-size: clamp(1.9rem, 3.4vw, 3.4rem); font-weight: 500; line-height: 1.08; letter-spacing: -0.02em; margin: 20px 0 12px; }
   .ak-edu-school { font-size: 17px; font-weight: 300; color: #BBBBBB; }
   .ak-edu-points { list-style: none; margin-top: auto; padding-top: 48px; display: flex; flex-direction: column; }
