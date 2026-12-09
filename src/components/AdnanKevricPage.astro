@@ -21,6 +21,7 @@ import r70Publika from '../assets/personal/r70-publika.jpg';
 import r70Panel from '../assets/personal/r70-panel.jpg';
 import stirlingCover from '../assets/work/stirling-education/media-1.png';
 import oldTownCover from '../assets/work/old-town-visoko/cover.jpg';
+import laleonCover from '../assets/work/laleon-exclusive/media-6.png';
 
 const proof = ['BA Graphic Design', 'MSc Digital Marketing, Barcelona', tr("Klijenti u 5 zemalja", "Clients in 5 countries")];
 
@@ -74,6 +75,7 @@ const experience = [
 const projects = [
   { slug: 'stirling-education', title: 'Stirling Education', tag: tr("Brend + web", "Brand + web"), desc: tr("Identitet i web za obrazovnu grupu iz Velike Britanije.", "Identity and website for a UK education group."), img: stirlingCover },
   { slug: 'old-town-visoko', title: 'Old Town Visoko', tag: tr("Brend + foto + video + web", "Brand + photo + video + web"), desc: tr("Restoran i bungalovi ispod tvrđave u Visokom, od loga do sajta.", "A restaurant and bungalows beneath the fortress in Visoko, from logo to website."), img: oldTownCover },
+  { slug: 'laleon-exclusive', title: 'Laleon Exclusive', tag: tr("Web shop + marketing", "E-commerce + marketing"), desc: tr("Web shop za kuću nakita iz Istanbula, s praćenjem i mailingom od prvog dana.", "Online store for an Istanbul fine jewelry house, with tracking and email marketing from day one."), img: laleonCover },
 ];
 
 const logoModules = import.meta.glob<string>('../assets/brand/client-logos/*.svg', { query: '?raw', import: 'default', eager: true });
@@ -263,7 +265,7 @@ const clientLogos = Object.values(logoModules);
       <div class="ak-proj-grid">
         {projects.map(p => (
           <a href={`/work/${p.slug}/`} class="ak-proj" data-reveal>
-            <div class="ak-proj-img"><Image src={p.img} alt={p.title} widths={[600, 1000, 1400]} sizes="(max-width: 768px) 100vw, 50vw" /></div>
+            <div class="ak-proj-img"><Image src={p.img} alt={p.title} widths={[600, 1000, 1400]} sizes="(max-width: 900px) 100vw, 33vw" /></div>
             <p class="ak-proj-tag">{p.tag}</p>
             <h3 class="ak-proj-title">{p.title}</h3>
             <p class="ak-proj-desc">{noWidow(p.desc)}</p>
@@ -544,13 +546,13 @@ const clientLogos = Object.values(logoModules);
 
   /* Projects */
   .ak-projects { padding: 0 var(--px) var(--py); }
-  .ak-proj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 3vw, 48px); }
+  .ak-proj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 2.4vw, 40px); }
   .ak-proj { text-decoration: none; color: #111111; display: block; }
   .ak-proj-img { aspect-ratio: 4 / 3; overflow: hidden; margin-bottom: 20px; }
   .ak-proj-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; }
   .ak-proj:hover .ak-proj-img img { transform: scale(1.03); }
   .ak-proj-tag { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: #888888; }
-  .ak-proj-title { font-size: clamp(1.5rem, 2.6vw, 2.6rem); font-weight: 500; letter-spacing: -0.015em; margin: 8px 0; }
+  .ak-proj-title { font-size: clamp(1.4rem, 2vw, 2rem); font-weight: 500; letter-spacing: -0.015em; margin: 8px 0; }
   .ak-proj-desc { font-size: 16px; font-weight: 300; color: #555555; line-height: 1.6; }
 
   /* Clients */
