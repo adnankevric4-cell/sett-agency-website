@@ -7,12 +7,13 @@ interface Props { lang?: 'bs' | 'en' }
 const { lang = 'bs' } = Astro.props;
 const tr = (bs: string, en: string) => (lang === 'en' ? en : bs);
 const WA_URL = 'https://wa.me/38763031859?text=' + encodeURIComponent(tr('Zdravo Adnane, vidio sam tvoju stranicu.', 'Hi Adnan, I saw your page.'));
+const reelPoster = await getImage({ src: tbsPoster, width: 720, format: 'jpg' });
+const REEL_URL = 'https://www.instagram.com/reel/DYhjCksB2M1/';
 const TBS_URL = 'https://www.tbs-education.com/program/msc-ai-driven-digital-marketing-analytics/';
 
 import portret from '../assets/personal/portret.jpg';
-import bcnPlaza from '../assets/personal/bcn-plaza.jpg';
-import tbsPredavanje from '../assets/personal/tbs-predavanje.jpg';
-import tbsDiploma from '../assets/personal/tbs-diploma.jpg';
+import tbsPoster from '../assets/personal/tbs-reel-poster.jpg';
+import { getImage } from 'astro:assets';
 import tbsLogo from '../assets/personal/tbs-logo-white.png';
 import r70Adnan from '../assets/personal/r70-adnan.jpg';
 import r70Prezentacija from '../assets/personal/r70-prezentacija.jpg';
@@ -156,11 +157,16 @@ const clientLogos = Object.values(logoModules);
           </ul>
           <a href={TBS_URL} target="_blank" rel="noopener" class="ak-edu-link" data-umami-event="ak-tbs-link">{tr("O programu na tbs-education.com", "About the program at tbs-education.com")} ↗</a>
         </div>
-        <div class="ak-edu-mosaic">
-          <div class="m m1" data-reveal><Image src={tbsDiploma} alt={tr("Sa kolegama na TBS Education", "With classmates at TBS Education")} widths={[800, 1300, 1800]} sizes="(max-width: 768px) 100vw, 55vw" /></div>
-          <div class="m m2" data-reveal><Image src={tbsPredavanje} alt={tr("Predavanje na TBS Education", "Lecture at TBS Education")} widths={[500, 900]} sizes="(max-width: 768px) 50vw, 28vw" /></div>
-          <div class="m m3" data-reveal><Image src={bcnPlaza} alt="Barceloneta" widths={[500, 900]} sizes="(max-width: 768px) 50vw, 28vw" /></div>
-        </div>
+        <figure class="ak-reel" data-reveal>
+          <div class="ak-reel-frame">
+            <video class="ak-reel-video" src="/video/adnan-tbs.mp4#t=3.2" poster={reelPoster.src} muted loop playsinline preload="none" aria-label={tr("TBS Education reel o Adnanu Kevriću", "TBS Education reel about Adnan Kevrić")}></video>
+            <button type="button" class="ak-reel-sound" aria-pressed="false" data-on={tr("Isključi zvuk", "Mute")} data-off={tr("Uključi zvuk", "Unmute")} data-umami-event="ak-reel-zvuk">{tr("Uključi zvuk", "Unmute")}</button>
+          </div>
+          <figcaption class="ak-reel-cap">
+            <span>{tr("TBS Education o meni", "TBS Education about me")}</span>
+            <a href={REEL_URL} target="_blank" rel="noopener" data-umami-event="ak-reel-instagram">Instagram ↗</a>
+          </figcaption>
+        </figure>
       </div>
 
       <div class="ak-row" data-reveal>
@@ -426,7 +432,7 @@ const clientLogos = Object.values(logoModules);
   .ak-edu { padding: var(--py) var(--px); border-top: 0.5px solid #E5E4E0; }
   .ak-edu-main {
     display: grid;
-    grid-template-columns: 0.9fr 1.1fr;
+    grid-template-columns: 1fr auto;
     gap: clamp(24px, 4vw, 64px);
     margin-bottom: clamp(40px, 5vw, 72px);
   }
@@ -448,18 +454,18 @@ const clientLogos = Object.values(logoModules);
   .ak-edu-school { font-size: 17px; font-weight: 300; color: #BBBBBB; }
   .ak-edu-points { list-style: none; margin-top: auto; padding-top: 48px; display: flex; flex-direction: column; }
   .ak-edu-points li { margin: 0; padding: 16px 0; border-top: 0.5px solid #333333; font-size: 15px; font-weight: 300; line-height: 1.55; color: #F7F6F2; }
-  .ak-edu-mosaic {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1.35fr 1fr;
-    gap: 10px;
-    height: clamp(520px, 50vw, 760px);
+  .ak-reel { margin: 0; display: flex; flex-direction: column; gap: 14px; }
+  .ak-reel-frame { position: relative; height: clamp(560px, 50vw, 760px); aspect-ratio: 9 / 16; background: #111111; overflow: hidden; }
+  .ak-reel-video { width: 100%; height: 100%; object-fit: cover; display: block; cursor: pointer; }
+  .ak-reel-sound {
+    position: absolute; left: 16px; bottom: 16px;
+    font: inherit; font-size: 12px; font-weight: 500; letter-spacing: 0.04em;
+    color: #111111; background: rgba(247,246,242,0.92); border: 0; border-radius: 999px;
+    padding: 9px 14px; cursor: pointer; transition: background .2s;
   }
-  .ak-edu-mosaic .m { overflow: hidden; min-height: 0; }
-  .ak-edu-mosaic img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .m1 { grid-column: 1 / 3; grid-row: 1; }
-  .m2 { grid-column: 1; grid-row: 2; }
-  .m3 { grid-column: 2; grid-row: 2; }
+  .ak-reel-sound:hover { background: #F7F6F2; }
+  .ak-reel-cap { display: flex; justify-content: space-between; gap: 16px; font-size: 13px; color: #888888; }
+  .ak-reel-cap a { color: #111111; text-decoration: none; border-bottom: 0.5px solid #111111; }
 
   .ak-row {
     display: grid;
@@ -592,7 +598,8 @@ const clientLogos = Object.values(logoModules);
     .ak-edu-main, .ak-r70-intro, .ak-proj-grid { grid-template-columns: 1fr; }
     .ak-r70-stats { grid-template-columns: repeat(3, 1fr); }
     .ak-r70-gallery { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 220px); }
-    .ak-edu-mosaic { height: 560px; grid-template-rows: 1.2fr 1fr; }
+    .ak-reel { width: 100%; max-width: 440px; justify-self: center; }
+    .ak-reel-frame { height: auto; width: 100%; }
     .g1 { grid-column: 1; grid-row: 1 / 3; }
     .g2 { grid-column: 2; grid-row: 1; }
     .g3 { grid-column: 2; grid-row: 2; }
@@ -603,6 +610,25 @@ const clientLogos = Object.values(logoModules);
 </style>
 
 <script>
+  // TBS reel: pusti kad je u kadru, zvuk na klik
+  document.querySelectorAll<HTMLElement>('.ak-reel').forEach((reel) => {
+    const v = reel.querySelector('video') as HTMLVideoElement;
+    const btn = reel.querySelector('.ak-reel-sound') as HTMLButtonElement;
+    if (!v || !btn) return;
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { v.play().catch(() => {}); } else { v.pause(); }
+    }), { threshold: 0.35 });
+    io.observe(v);
+    const toggle = () => {
+      v.muted = !v.muted;
+      if (!v.muted) { v.play().catch(() => {}); }
+      btn.textContent = v.muted ? btn.dataset.off! : btn.dataset.on!;
+      btn.setAttribute('aria-pressed', String(!v.muted));
+    };
+    btn.addEventListener('click', toggle);
+    v.addEventListener('click', toggle);
+  });
+
   import gsap from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
   gsap.registerPlugin(ScrollTrigger);
